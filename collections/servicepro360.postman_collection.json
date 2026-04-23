@@ -1,0 +1,323 @@
+{
+  "info": {
+    "_postman_id": "274270b3-fb27-407b-9dea-dbed9de96bba",
+    "name": "servicepro360",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50850170",
+    "_collection_link": "https://go.postman.co/collection/50850170-274270b3-fb27-407b-9dea-dbed9de96bba?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "signup",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.text();\r",
+              "\r",
+              "pm.visualizer.set(`\r",
+              "  <style>\r",
+              "    body { font-family: Arial, sans-serif; padding: 16px; }\r",
+              "    pre {\r",
+              "      white-space: pre-wrap;\r",
+              "      word-break: break-word;\r",
+              "      background: #f4f4f4;\r",
+              "      padding: 12px;\r",
+              "      border-radius: 6px;\r",
+              "    }\r",
+              "    .meta {\r",
+              "      margin-bottom: 12px;\r",
+              "      font-size: 14px;\r",
+              "      color: #444;\r",
+              "    }\r",
+              "  </style>\r",
+              "  <div class=\"meta\">\r",
+              "    <strong>Status:</strong> {{status}}\r",
+              "  </div>\r",
+              "  <pre>{{body}}</pre>\r",
+              "`, {\r",
+              "  status: pm.response.code,\r",
+              "  body\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"your-test-email@example.com\",\r\n    \"password\": \"YOUR_PASSWORD\"\r\n }\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/auth/register",
+          "host": ["{{url}}"],
+          "path": ["auth", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verify",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"your-test-email@example.com\", \r\n    \"code\": \"990476\"\r\n    }\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/auth/verify",
+          "host": ["{{url}}"],
+          "path": ["auth", "verify"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();\r",
+              "\r",
+              "// adjust this path to match your API response\r",
+              "const token =\r",
+              "  res.accessToken ||\r",
+              "  res.token ||\r",
+              "  res.data?.accessToken ||\r",
+              "  res.data?.token;\r",
+              "\r",
+              "if (token) {\r",
+              "  pm.environment.set(\"accessToken\", token);\r",
+              "  console.log(\"Stored new access token\");\r",
+              "} else {\r",
+              "  console.log(\"No access token found in response\");\r",
+              "}\r",
+              "pm.test(\"Successful POST request\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"your-test-email@example.com\",\r\n    \"password\": \"YOUR_PASSWORD\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/auth/login",
+          "host": ["{{url}}"],
+          "path": ["auth", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "me",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "javascript"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/user/me",
+          "host": ["{{url}}"],
+          "path": ["user", "me"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "  pm.environment.unset(\"accessToken\");\r",
+              "pm.test(\"Logout successful\", function () {\r",
+              "    pm.expect(response.json().success).to.be.true;\r",
+              "    pm.expect(response.json().message).to.equal(\"User logged out successfully\");\r",
+              "    });\r",
+              "    "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"your-test-email@example.com\",\r\n    \"password\": \"YOUR_PASSWORD\"\r\n}"
+        },
+        "url": {
+          "raw": "{{url}}/auth/logout",
+          "host": ["{{url}}"],
+          "path": ["auth", "logout"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/subscription/status",
+          "host": ["{{url}}"],
+          "path": ["subscription", "status"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stats",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/dashboard/stats",
+          "host": ["{{url}}"],
+          "path": ["dashboard", "stats"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    }
+  ]
+}
